@@ -1,3 +1,5 @@
+> **strata-24g companion fork (2026-11-27):** Qwen3.8-Flash-Next Q2_0 runs on a 24 GB RTX 4090 + **30 GiB RAM** at **67.4 tok/s** (1K, mmap) / **108.4 tok/s** (128K, resident), 23.7 GB VRAM, no OOM. Companion only; llama.cpp remains the factory. See `DAM-COMPANION.md` and `BENCHMARKS.md`.
+
 ## Credits and license
 
 The engines are PolyStrata's, by VecSzn and contributors, built on [Strata](https://github.com/Niko1221/Strata) by

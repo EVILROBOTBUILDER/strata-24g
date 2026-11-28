@@ -1,7 +1,9 @@
 # strata-24g — a companion fork of UnbiasedStrata
 
-**Status: planning / 30 GiB bring-up pending.** This is a companion lane for a single 24 GB GPU,
-not a replacement for llama.cpp and not a full factory switch.
+**Status: 30 GiB bring-up PASSED (2026-11-27).** Qwen3.8-Flash-Next Q2_0 runs on the RTX 4090 +
+30 GiB RAM: 67.4 tok/s decode at 1K (mmap), 108.4 tok/s at 128K (resident), 23.7 GB VRAM,
+no OOM. See `BENCHMARKS.md` for the full table and caveats. This is a companion lane, not a
+replacement for llama.cpp and not a full factory switch.
 
 ## What this is
 
@@ -35,9 +37,10 @@ llama.cpp's disk-MoE result (22.33 tok/s decode / 33.90 tok/s prefill on the sam
 
 ## Build requirements
 
-Linux x86-64, one NVIDIA GPU (Pascal or newer; `CUDA_ARCHS=89` for the 4090), CUDA 12.x (12.4
-tested upstream), g++-13, CMake ≥ 3.24. Follow the upstream `Makefile` / `docs/`; this fork has not
-yet been built or validated on the target host.
+Linux x86-64, one NVIDIA GPU (Pascal or newer; `CUDA_ARCHS=89` for the 4090), CUDA 12.x, g++-13,
+CMake ≥ 3.24. The host has CUDA 13.5/g++16; build is done in the pinned container
+`nvidia/cuda:12.8.1-devel-ubuntu24.04` (g++-13 13.3.0, CUDA 12.8.1, CMake 3.28.3). `make test`
+(fake engine + HTTP e2e) passes. See `BENCHMARKS.md` for build hashes and commands.
 
 ## Limits
 
